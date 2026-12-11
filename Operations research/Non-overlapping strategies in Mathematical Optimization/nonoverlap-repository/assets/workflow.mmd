@@ -1,0 +1,23 @@
+flowchart TB
+    A["Two convex objects A and B"] --> B{"Choose formulation"}
+    B --> C["Separating hyperplane"]
+    B --> D["Convex-hull intersection LP"]
+    C --> E["Find nonzero normal n"]
+    E --> F["Maximum A projection <= minimum B projection"]
+    F --> G["Separation with optional contact"]
+    D --> H["Maximize sum of convex coefficients"]
+    H --> I{"Optimal value < 2?"}
+    I -->|Yes| J["Strictly disjoint"]
+    I -->|No| K["Intersection or contact"]
+    H --> L["Derive Lagrangian dual"]
+    L --> M["Find dual certificate with alpha + beta < 2"]
+    M --> J
+    G --> N["Integrate into packing model"]
+    J --> N
+    N --> O["Validate geometry and solve"]
+    classDef blue fill:#dceffa,stroke:#267db2,color:#112d4a
+    classDef teal fill:#dbf6ed,stroke:#178b76,color:#112d4a
+    classDef purple fill:#ede8ff,stroke:#8064c7,color:#112d4a
+    class C,E,F,G blue
+    class D,H,I,J,L,M teal
+    class N,O purple

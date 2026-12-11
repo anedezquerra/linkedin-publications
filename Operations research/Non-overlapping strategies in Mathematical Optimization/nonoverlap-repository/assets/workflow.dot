@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.25", ranksep="0.36"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#38778b", fillcolor="#eaf5fa", fontcolor="#102a43", margin="0.16,0.10"];
+ edge [color="#526a80", fontname="DejaVu Sans", fontsize=10];
+ A [label="Two convex objects A and B", fillcolor="#d5e9f5"];
+ B [label="Choose formulation", shape=diamond];
+ C [label="Separating hyperplane"];
+ D [label="Convex-hull intersection LP", fillcolor="#def4ea"];
+ E [label="Find a nonzero normal n"];
+ F [label="max projection A ≤ min projection B"];
+ G [label="Weak separation: contact allowed"];
+ H [label="Maximize sum of convex coefficients", fillcolor="#def4ea"];
+ I [label="Optimal value < 2?", shape=diamond, fillcolor="#def4ea"];
+ J [label="Strictly disjoint", fillcolor="#d7f1e2"];
+ K [label="Intersection or contact", fillcolor="#fbe9da"];
+ L [label="Derive Lagrangian dual", fillcolor="#def4ea"];
+ M [label="Dual certificate: α + β < 2", fillcolor="#def4ea"];
+ N [label="Integrate applicable constraints into packing model", fillcolor="#eee7fa"];
+ O [label="Solve and independently validate geometry", fillcolor="#eee7fa"];
+ A -> B; B -> C; B -> D; C -> E -> F -> G; D -> H -> I; I -> J [label="Yes"]; I -> K [label="No"]; H -> L -> M -> J; G -> N; J -> N; N -> O;
+}
